@@ -25,31 +25,18 @@ jobs:
         with:
           global-json-file: global.json
 
-      - name: Restore the app
-        run: dotnet restore PickerCancelRepro.csproj
-
       - name: Build the app
-        run: dotnet build PickerCancelRepro.csproj -c Release --no-restore -o artifacts/app
+        shell: pwsh
+        run: ./eng/repro.ps1 -Leg ${{ matrix.leg }} -Phase Build
 
       - name: Run the app (${{ matrix.leg }})
         shell: pwsh
-        run: |
-          $out = "results/${{ matrix.leg }}"
-          New-Item -ItemType Directory -Force $out | Out-Null
-          $process = Start-Process -FilePath ./artifacts/app/PickerCancelRepro.exe `
-            -ArgumentList '--leg', '${{ matrix.leg }}', '--out', $out `
-            -RedirectStandardOutput "$out/app.log" -RedirectStandardError "$out/app.err.log" `
-            -NoNewWindow -PassThru
-          if (-not $process.WaitForExit(300000)) { $process.Kill($true); throw "The app did not exit within 300 s." }
-          Get-Content "$out/app.log"
-          Get-Content "$out/app.err.log"
-          "app exit code: $($process.ExitCode)" | Tee-Object "$out/exit-code.txt"
-          if ($process.ExitCode -ne 0) { throw "The app exited with code $($process.ExitCode) (2 = no dialog appeared, 3 = crash)." }
+        run: ./eng/repro.ps1 -Leg ${{ matrix.leg }} -Phase Run
 
       - name: Assert results for the ${{ matrix.leg }} leg
         if: ${{ !cancelled() }}
         shell: pwsh
-        run: ./eng/assert-results.ps1 -Leg ${{ matrix.leg }}
+        run: ./eng/repro.ps1 -Leg ${{ matrix.leg }} -Phase Assert
 
       - name: Upload results, logs and screenshots
         if: always()

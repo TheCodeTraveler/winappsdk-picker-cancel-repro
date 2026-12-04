@@ -7,12 +7,12 @@
 Prerequisites: PowerShell 7, .NET SDK 11.0.100 (`global.json`), an interactive desktop (the app shows real file dialogs).
 
 ```powershell
-dotnet build PickerCancelRepro.csproj -c Release -o artifacts/app
-./artifacts/app/PickerCancelRepro.exe --leg bug --out results/bug
-./eng/assert-results.ps1 -Leg bug
+./eng/repro.ps1 -Leg bug       # the bug
+./eng/repro.ps1 -Leg control   # the control
+./eng/repro.ps1 -Leg fix       # the fix, applied from user code
 ```
 
-Use `--leg control` or `--leg fix` for the other legs.
+Each command builds the app, runs it, writes `results/<leg>/` and asserts the outcome.
 
 ## Observed vs expected
 
@@ -32,7 +32,7 @@ The app then posts `WM_CLOSE` to the dialog as cleanup; only then does `Complete
 
 ## Legs
 
-`.github/workflows/repro.yml` runs one job per leg. The WinForms app creates an owner window, starts each of the three pickers on it, waits up to 30 s for a visible `#32770` dialog owned by that window, applies the leg's trigger, and writes `results.json` plus screenshots. `eng/assert-results.ps1` compares them with the expectations and writes the job summary table.
+`.github/workflows/repro.yml` runs one job per leg. The WinForms app creates an owner window, starts each of the three pickers on it, waits up to 30 s for a visible `#32770` dialog owned by that window, applies the leg's trigger, and writes `results.json` plus screenshots. `eng/repro.ps1` (its Assert phase runs `eng/assert-results.ps1`) compares them with the expectations and writes the job summary table.
 
 | Leg | Trigger | Expected |
 | --- | --- | --- |
