@@ -44,7 +44,7 @@ Nothing passes vacuously: a missing `results.json`, a missing `D13-REPRO-DONE` m
 
 CI: https://github.com/TheCodeTraveler/winappsdk-picker-cancel-repro/actions/runs/47255421894 (green = the bug job shows the bug; control and fix jobs are clean)
 
-Upstream issue: (to be filed)
+Upstream issue: https://github.com/microsoft/WindowsAppSDK/issues/7021
 
 ## Root cause and recommended fix
 
