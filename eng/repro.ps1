@@ -30,7 +30,7 @@ if ($Phase -in 'All', 'Run') {
     New-Item -ItemType Directory -Force -Path $resultsDirectory | Out-Null
 
     $process = Start-Process -FilePath $exe `
-        -ArgumentList '--leg', $Leg, '--out', $resultsDirectory `
+        -ArgumentList '--leg', $Leg, '--out', "`"$resultsDirectory`"" `
         -RedirectStandardOutput (Join-Path $resultsDirectory 'app.log') `
         -RedirectStandardError (Join-Path $resultsDirectory 'app.err.log') `
         -NoNewWindow -PassThru
