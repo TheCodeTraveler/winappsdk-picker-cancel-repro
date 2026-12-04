@@ -42,7 +42,7 @@ The app then posts `WM_CLOSE` to the dialog as cleanup; only then does `Complete
 
 Nothing passes vacuously: a missing `results.json`, a missing `D13-REPRO-DONE` marker line, a dialog that never appeared (an infrastructure problem), or fewer than 3 pickers fails the leg. The workflow is green only when the bug leg shows the bug and the control and fix legs are clean.
 
-CI: (run link added after the first run)
+CI: https://github.com/TheCodeTraveler/winappsdk-picker-cancel-repro/actions/runs/47255421894 (green = the bug job shows the bug; control and fix jobs are clean)
 
 Upstream issue: (to be filed)
 
